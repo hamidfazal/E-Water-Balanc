@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Water Balance & Reproductive Endocrinology - Dr. Hamid Fazal</title>
+    <style>
+        :root {
+            --primary-color: #1a365d;
+            --primary-light: #2b6cb0;
+            --secondary-color: #2c5282;
+            --accent-color: #319795;
+            --accent-light: #e6fffa;
+            --danger-color: #9b2c2c;
+            --danger-light: #fff5f5;
+            --warning-color: #9c4221;
+            --warning-light: #fffaf0;
+            --text-main: #2d3748;
+            --text-muted: #718096;
+            --bg-body: #f7fafc;
+            --bg-card: #ffffff;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.7;
+            font-size: 16px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 80px 0 60px 0;
+            text-align: center;
+            border-bottom: 5px solid var(--accent-color);
+        }
+
+        .hero-subtitle {
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #90cdf4;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .hero-tagline {
+            font-size: 1.1rem;
+            color: #e2e8f0;
+            max-width: 800px;
+            margin: 0 auto;
+            font-style: italic;
+        }
+
+        /* Layout Grid */
+        .main-layout {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 30px;
+            margin-top: -40px;
+            padding-bottom: 60px;
+        }
+
+        /* Sidebar Profile */
+        .sidebar {
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+        }
+
+        .profile-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            padding: 30px 20px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .profile-img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid white;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 15px;
+        }
+
+        .profile-name {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .profile-creds {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .profile-bio {
+            font-size: 0.85rem;
+            color: var(--text-main);
+            text-align: justify;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .badge-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .badge {
+            background-color: #ebf8ff;
+            color: #2b6cb0;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 20px;
+            border: 1px solid #bee3f8;
+        }
+
+        .profile-quote {
+            font-size: 0.85rem;
+            font-style: italic;
+            color: var(--secondary-color);
+            padding-top: 15px;
+            border-top: 1px dashed var(--border-color);
+        }
+
+        /* Main Content Structure */
+        .content-area {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .section-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            padding: 40px;
+            border: 1px solid var(--border-color);
+        }
+
+        .section-card h2 {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-card h3 {
+            color: var(--secondary-color);
+            font-size: 1.3rem;
+            margin-top: 25px;
+            margin-bottom: 12px;
+        }
+
+        p {
+            margin-bottom: 16px;
+            text-align: justify;
+        }
+
+        /* Boxes & Specialized Cards */
+        .learning-objectives {
+            background-color: #f7fafc;
+            border-left: 4px solid var(--primary-light);
+            padding: 20px;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            margin-bottom: 20px;
+        }
+
+        .learning-objectives ul {
+            list-style-type: none;
+        }
+
+        .learning-objectives li {
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 20px;
+            font-size: 0.95rem;
+        }
+
+        .learning-objectives li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--primary-light);
+            font-weight: bold;
+        }
+
+        .clinical-scenario {
+            background-color: #f0f4f8;
+            border-left: 4px solid var(--secondary-color);
+            padding: 25px;
+            border-radius: var(--radius-md);
+            margin: 20px 0;
+            font-style: italic;
+        }
+
+        .clinical-scenario-title {
+            font-weight: bold;
+            color: var(--secondary-color);
+            margin-bottom: 8px;
+            font-style: normal;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        .clinical-reasoning-box {
+            background-color: #ebf8ff;
+            border: 1px solid #bee3f8;
+            border-radius: var(--radius-md);
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .clinical-reasoning-title {
+            font-weight: 700;
+            color: #2b6cb0;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .clinical-pearl {
+            background-color: var(--accent-light);
+            border: 1px solid #b2f5ea;
+            border-radius: var(--radius-md);
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .clinical-pearl-title {
+            font-weight: 700;
+            color: #2c7a7b;
+            margin-bottom: 8px;
+        }
+
+        .pitfall-box {
+            background-color: var(--warning-light);
+            border-left: 4px solid var(--warning-color);
+            padding: 20px;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            margin: 25px 0;
+        }
+
+        .pitfall-title {
+            font-weight: 700;
+            color: var(--warning-color);
+            margin-bottom: 8px;
+        }
+
+        .emergency-box {
+            background-color: var(--danger-light);
+            border: 1px solid #fed7d7;
+            border-left: 5px solid var(--danger-color);
+            padding: 25px;
+            border-radius: var(--radius-md);
+            margin: 30px 0;
+        }
+
+        .emergency-title {
+            font-weight: 700;
+            color: var(--danger-color);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .take-home-box {
+            background-color: #f0fff4;
+            border: 1px solid #c6f6d5;
+            border-radius: var(--radius-md);
+            padding: 30px;
+            margin-top: 20px;
+        }
+
+        .take-home-title {
+            font-weight: 700;
+            color: #22543d;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .take-home-list {
+            list-style-type: none;
+        }
+
+        .take-home-list li {
+            margin-bottom: 12px;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .take-home-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #38a169;
+            font-weight: bold;
+        }
+
+        /* Tables */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            margin: 25px 0;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 16px;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-color);
+            background-color: white;
+            vertical-align: top;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:nth-child(even) td {
+            background-color: #fcfcfc;
+        }
+
+        /* Flowcharts & Axis Architecture via pure CSS */
+        .axis-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin: 30px 0;
+            padding: 20px;
+            background: #fcfcfc;
+            border: 1px dashed var(--border-color);
+            border-radius: var(--radius-md);
+        }
+
+        .axis-node {
+            background: white;
+            border: 2px solid var(--secondary-color);
+            border-radius: var(--radius-md);
+            padding: 12px 24px;
+            min-width: 220px;
+            text-align: center;
+            font-weight: 600;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .axis-node.stimulus {
+            border-color: var(--accent-color);
+            background-color: var(--accent-light);
+        }
+
+        .axis-arrow {
+            color: var(--text-muted);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .axis-feedback {
+            font-size: 0.8rem;
+            color: var(--danger-color);
+            border: 1px dashed var(--danger-color);
+            padding: 4px 8px;
+            border-radius: var(--radius-sm);
+            margin-top: -5px;
+        }
+
+        /* Algorithm Walkthrough Cards */
+        .algo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .algo-step {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-top: 4px solid var(--primary-light);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            box-shadow: var(--shadow-sm);
+            position: relative;
+        }
+
+        .algo-step-num {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #edf2f7;
+            user-select: none;
+        }
+
+        .algo-step-title {
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        .algo-step-desc {
+            font-size: 0.85rem;
+            color: var(--text-main);
+            line-height: 1.5;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: #a0aec0;
+            padding: 40px 0;
+            text-align: center;
+            border-top: 4px solid var(--accent-color);
+            font-size: 0.9rem;
+        }
+
+        footer strong {
+            color: white;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 992px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+                margin-top: 20px;
+            }
+            .sidebar {
+                position: relative;
+                top: 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero-title {
+                font-size: 1.8rem;
+            }
+            .section-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Branding -->
+    <header class="hero">
+        <div class="container">
+            <p class="hero-subtitle">Clinical Endocrinology & Metabolic Medicine Series</p>
+            <h1 class="hero-title">Disorders of Water Homeostasis & Female Reproductive Endocrinology</h1>
+            <p class="hero-tagline">"Understanding Hormonal and Metabolic Disorders Through Clinical Reasoning, Evidence, and Compassionate Care"</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="main-layout">
+            
+            <!-- Shared Sidebar Profile -->
+            <aside class="sidebar">
+                <div class="profile-card">
+                    <img src="https://i.ibb.co/YFQ2M7Jp/IMG-20230818-WA0013.jpg" alt="Dr. Hamid Fazal" class="profile-img">
+                    <h2 class="profile-name">Dr. Hamid Fazal</h2>
+                    <p class="profile-creds">MBBS, MD, ECFMG Certified, PGD (Nutrition)</p>
+                    
+                    <p class="profile-bio">
+                        Dr. Hamid Fazal is a physician with interests spanning Internal Medicine, Endocrinology, Metabolic Medicine, Clinical Nutrition, Neuropsychiatry, Cognitive Aging, Dementia, Chronic Kidney Disease, Dialysis Care, and Medical Education. His educational philosophy emphasizes bedside medicine, clinical reasoning, evidence-based practice, and compassionate patient-centered care.
+                    </p>
+
+                    <div class="badge-container">
+                        <span class="badge">Internal Medicine</span>
+                        <span class="badge">Endocrinology</span>
+                        <span class="badge">Metabolic Medicine</span>
+                        <span class="badge">Diabetes Care</span>
+                        <span class="badge">Clinical Nutrition</span>
+                        <span class="badge">Clinical Reasoning</span>
+                        <span class="badge">Medical Education</span>
+                        <span class="badge">CKD & Dialysis Care</span>
+                        <span class="badge">Community Mental Health</span>
+                    </div>
+
+                    <p class="profile-quote">"Understanding hormonal and metabolic disorders through clinical reasoning, evidence, and compassionate care."</p>
+                </div>
+            </aside>
+
+            <!-- Main Interactive Narrative Content -->
+            <main class="content-area">
+
+                <!-- Module 1: Water Balance Disorders -->
+                <section class="section-card">
+                    <h2>I. Disorders of Water Homeostasis</h2>
+                    
+                    <div class="learning-objectives">
+                        <h3>Learning Objectives</h3>
+                        <ul>
+                            <li>Master the differentiation between volume regulation and osmoregulation at the bedside.</li>
+                            <li>Formulate a physiologically grounded diagnostic approach to hyponatremia and hypernatremia.</li>
+                            <li>Differentiate SIADH from Cerebral Salt Wasting and interpret dynamic assays.</li>
+                            <li>Understand the diagnosis, management, and danger of rapid correction in water disorders.</li>
+                        </ul>
+                    </div>
+
+                    <h3>Clinical Introduction</h3>
+                    <p>
+                        Consider a 68-year-old male with long-standing tobacco use who is brought to the emergency department after experiencing a generalized tonic-clonic seizure. On examination, he is somnolent but has no focal neurological deficits. His mucous membranes are moist, skin turgor is normal, blood pressure is 124/78 mmHg, and there is no peripheral edema. Laboratory analysis reveals a profound serum sodium of 114 mEq/L. 
+                    </p>
+                    <p>
+                        This patient presents a classic clinical dilemma: a life-threatening biochemical abnormality masked by an outwardly normal volume state. In water balance disorders, looking at the patient is rarely enough; we must look at the kidneys through the lens of osmolality to understand why the system has broken down.
+                    </p>
+
+                    <h3>Anatomy and Physiology Review: The Osmoregulatory Axis</h3>
+                    <p>
+                        Water balance is strictly governed by plasma osmolality, which is monitored by specialized osmoreceptors in the anterior hypothalamus (specifically the organum vasculosum of the lamina terminalis and subfornical organ). When serum osmolality rises above its set-point (typically 280–290 mOsm/kg), these cells shrink, triggering two distinct pathways: the sensation of thirst and the release of Arginine Vasopressin (AVP) from the posterior pituitary gland.
+                    </p>
+
+                    <div class="axis-container">
+                        <div class="axis-node stimulus">Serum Osmolality &gt; 285 mOsm/kg OR Hypovolemia</div>
+                        <div class="axis-arrow">↓ Triggers</div>
+                        <div class="axis-node">Hypothalamic Osmoreceptors / Baroreceptors</div>
+                        <div class="axis-arrow">↓ Stimulates</div>
+                        <div class="axis-node">Posterior Pituitary: Vasopressin (AVP / ADH) Release</div>
+                        <div class="axis-arrow">↓ Acts on</div>
+                        <div class="axis-node">Renal Collecting Ducts: V2 Receptors &amp; Aquaporin-2 Insertion</div>
+                        <div class="axis-arrow">↓ Result</div>
+                        <div class="axis-node text-center">Free Water Reabsorption &amp; Concentrated Urine</div>
+                    </div>
+
+                    <p>
+                        AVP travels through the bloodstream to the renal collecting ducts, binding to basolateral V2 receptors. This triggers an intracellular signaling cascade that prompts the translocation of Aquaporin-2 water channels to the apical membrane, making an otherwise impermeable epithelium permeable to water. Water is then rapidly reabsorbed down the osmotic gradient into the hypertonic medullary interstitium, concentrating the urine and restoring plasma tonicity.
+                    </p>
+
+                    <div class="clinical-reasoning-box">
+                        <div class="clinical-reasoning-title">Clinical Reasoning: Volume vs. Concentration</div>
+                        <p>
+                            <strong>The Bedside Traps:</strong> Students frequently confuse body sodium with body water. Sodium concentration tells you about water status, whereas physical examination signs (edema, jugular venous distension, flat neck veins) tell you about total body sodium volume. 
+                        </p>
+                        <p>
+                            Hyponatremia is almost always an issue of <em>excess free water relative to solute</em>, not a primary deficit of salt. The body will sacrifice osmolality to protect blood volume: when circulating volume drops by more than 10%, baroreceptor-mediated AVP release completely overrides osmoreceptor inhibition, explaining why hypovolemic patients remain hyponatremic despite low serum osmolality.
+                        </p>
+                    </div>
+
+                    <h3>Pathophysiology and Clinical Presentation</h3>
+                    
+                    <h4>1. Hyponatremia &amp; SIADH</h4>
+                    <p>
+                        Hyponatremia is categorized by extracellular fluid volume status: hypovolemic, euvolemic, or hypervolemic. The Syndrome of Inappropriate Antidiuretic Hormone (SIADH) represents the archetypal form of euvolemic hyponatremia. In SIADH, AVP is secreted continuously despite low plasma osmolality and normal circulating blood volume. This occurs due to ectopic production (malignancies like small cell lung cancer), neuropsychiatric disorders, or medications (SSRIs, carbamazepine, NSAIDs) that either stimulate AVP release or enhance renal sensitivity to it.
+                    </p>
+                    <p>
+                        Symptoms of hyponatremia depend heavily on the rate of decline. Acute hyponatremia causes rapid movement of water into brain cells along an osmotic gradient, leading to cerebral edema, headache, nausea, confusion, seizures, and potentially fatal brainstem herniation. In contrast, chronic hyponatremia allows the brain time to extrude organic osmolytes to balance tonicity, leaving the patient surprisingly asymptomatic or presenting subtly with gait instability, cognitive slowing, and falls.
+                    </p>
+
+                    <h4>2. Hypernatremia &amp; Diabetes Insipidus</h4>
+                    <p>
+                        Hypernatremia always signifies hyperosmolality and a deficit of free water relative to solute. It is fundamentally a failure of the thirst mechanism or a lack of access to water. In Central Diabetes Insipidus (CDI), there is a structural failure to synthesize or secrete AVP from the neurohypophysis. In Nephrogenic Diabetes Insipidus (NDI), AVP production is normal, but the renal collecting ducts are resistant to its action, frequently caused by chronic lithium therapy, hypercalcemia, or genetic mutations in the V2 receptor.
+                    </p>
+
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Parameter</th>
+                                    <th>SIADH</th>
+                                    <th>Cerebral Salt Wasting (CSW)</th>
+                                    <th>Central DI</th>
+                                    <th>Nephrogenic DI</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Serum Sodium</strong></td>
+                                    <td>Low (&lt;135 mEq/L)</td>
+                                    <td>Low (&lt;135 mEq/L)</td>
+                                    <td>High (&gt;145 mEq/L)</td>
+                                    <td>High (&gt;145 mEq/L)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Volume Status</strong></td>
+                                    <td>Euvolemic</td>
+                                    <td>Hypovolemic (Dehydrated)</td>
+                                    <td>Hypovolemic/Euvolemic</td>
+                                    <td>Hypovolemic/Euvolemic</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Urine Osmolality</strong></td>
+                                    <td>Inappropriately High (&gt;100 mOsm/kg)</td>
+                                    <td>High (&gt;300 mOsm/kg)</td>
+                                    <td>Inappropriately Low (&lt;300 mOsm/kg)</td>
+                                    <td>Inappropriately Low (&lt;300 mOsm/kg)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Urine Sodium</strong></td>
+                                    <td>High (&gt;40 mEq/L)</td>
+                                    <td>Markedly High (&gt;40–80 mEq/L)</td>
+                                    <td>Variable</td>
+                                    <td>Variable</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Desmopressin (DDAVP) Response</strong></td>
+                                    <td>N/A</td>
+                                    <td>N/A</td>
+                                    <td>Urine concentration increases &gt;50%</td>
+                                    <td>Minimal or no response (&lt;10%)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="pitfall-box">
+                        <div class="pitfall-title">Diagnostic Pitfall: SIADH vs. Cerebral Salt Wasting</div>
+                        <p>
+                            Differentiating SIADH from Cerebral Salt Wasting (CSW) in neurosurgical patients is a critical clinical checkpoint. Both present with hyponatremia and highly concentrated urine with elevated urine sodium. However, SIADH features mild fluid volume expansion and is treated with <strong>fluid restriction</strong>. CSW features true renal salt wasting leading to systemic hypovolemia, and treating it with fluid restriction can provoke severe cerebral vasospasm and stroke. The definitive separator is volume status: check for skin turgor, flat neck veins, or negative fluid balance to identify CSW, which requires aggressive salt and volume replacement.
+                        </p>
+                    </div>
+
+                    <h3>Diagnostic Approach to Water Homeostasis</h3>
+                    <p>
+                        The evaluation of hyponatremia must follow a strict sequential framework to avoid diagnostic confusion. The initial step is always to measure serum osmolality to exclude pseudohyponatremia (normal osmolality caused by severe hyperlipidemia or hyperproteinemia displacing water fraction) and translocational hyponatremia (high osmolality due to uncontrolled hyperglycemia drawing water out of cells). Once true hypotonic hyponatremia is confirmed, urine osmolality and urine sodium direct the diagnosis.
+                    </p>
+
+                    <h4>Stepwise Diagnostic Walkthrough for Hyponatremia</h4>
+                    <div class="algo-grid">
+                        <div class="algo-step">
+                            <div class="algo-step-num">1</div>
+                            <div class="algo-step-title">Verify Tonicity</div>
+                            <div class="algo-step-desc">Confirm measured serum osmolality is low (&lt;280 mOsm/kg) to eliminate pseudohyponatremia or hyperglycemia interference.</div>
+                        </div>
+                        <div class="algo-step">
+                            <div class="algo-step-num">2</div>
+                            <div class="algo-step-title">Check Urine Osmolality</div>
+                            <div class="algo-step-desc">Urine &lt;100 mOsm/kg implies appropriate AVP suppression (e.g., Primary Polydipsia). Urine &gt;100 mOsm/kg confirms persistent AVP action.</div>
+                        </div>
+                        <div class="algo-step">
+                            <div class="algo-step-num">3</div>
+                            <div class="algo-step-title">Assess Clinical Volume</div>
+                            <div class="algo-step-desc">Examine clinical signs to segregate into hypovolemic (blood loss, diuretics), euvolemic (SIADH, endocrinopathies), or hypervolemic (heart failure, cirrhosis) states.</div>
+                        </div>
+                        <div class="algo-step">
+                            <div class="algo-step-num">4</div>
+                            <div class="algo-step-title">Evaluate Urine Sodium</div>
+                            <div class="algo-step-desc">In euvolemic states, a urine sodium &gt;40 mEq/L points toward SIADH, provided adrenal and thyroid works are thoroughly ruled out.</div>
+                        </div>
+                    </div>
+
+                    <div class="emergency-box">
+                        <div class="emergency-title">Emergency Management: Hyponatremic Encephalopathy &amp; ODS</div>
+                        <p>
+                            When a patient presents with severe hyponatremic symptoms (seizures, altered mental status, coma), intermediate diagnostics must be bypassed for immediate intervention. Administer a <strong>100 mL bolus of 3% hypertonic saline</strong> over 10 minutes, repeatable up to three times, aiming to lift serum sodium by 4–6 mEq/L quickly to reduce brain swelling and halt seizures.
+                        </p>
+                        <p>
+                            Once out of danger, the correction rate must be strictly limited to <strong>&lt;8 mEq/L within any 24-hour window</strong>. Overly rapid correction in chronically hyponatremic tissue strips myelin from neurons—particularly within the pons—causing <strong>Osmotic Demyelination Syndrome (ODS)</strong>. This irreversible condition presents days later with dysphagia, dysarthria, spastic quadriparesis, and a catastrophic "locked-in" syndrome. If overcorrection occurs, immediately switch to free water infusion (D5W) and potentially desmopressin to re-lower the sodium level safely.
+                        </p>
+                    </div>
+
+                    <div class="clinical-pearl">
+                        <div class="clinical-pearl-title">Clinical Pearl: The Water Deprivation Test</div>
+                        <p>
+                            When a patient presents with polyuria (&gt;3 L/day) and hypernatremia, Diabetes Insipidus is confirmed. If sodium is normal but polyuria is clear, a closely monitored water deprivation test is utilized. In primary polydipsia, water restriction allows the urine to concentrate safely (&gt;600 mOsm/kg). In DI, the urine remains dilute. Giving exogenous desmopressin (DDAVP) then separates central from nephrogenic causes: a rapid rise in urine osmolality establishes a central deficiency, while non-responsive tissue establishes nephrogenic resistance.
+                        </p>
+                    </div>
+                </section>
+
+
+                <!-- Module 2: Female Reproductive Endocrinology -->
+                <section class="section-card">
+                    <h2>II. Female Reproductive Endocrinology</h2>
+                    
+                    <div class="learning-objectives">
+                        <h3>Learning Objectives</h3>
+                        <ul>
+                            <li>Deconstruct the logic of evaluating secondary amenorrhea through physiologic feedback loops.</li>
+                            <li>Understand the complex metabolic-endocrine feedback loop of Polycystic Ovary Syndrome (PCOS).</li>
+                            <li>Distinguish functional hypothalamic states from structural and biochemical causes of hirsutism and infertility.</li>
+                            <li>Evaluate the cardiovascular, metabolic, and bone impacts of the menopausal transition to guide tailored hormone therapies.</li>
+                        </ul>
+                    </div>
+
+                    <h3>Anatomy and Physiology Review: The HPO Axis</h3>
+                    <p>
+                        The female reproductive cycle is regulated by the Hypothalamic-Pituitary-Ovarian (HPO) axis. Pulsatile release of Gonadotropin-Releasing Hormone (GnRH) from the arcuate nucleus of the hypothalamus stimulates the anterior pituitary to secrete Luteinizing Hormone (LH) and Follicle-Stimulating Hormone (FSH). 
+                    </p>
+                    <p>
+                        FSH drives the recruitment and growth of ovarian follicles, which secrete estradiol. As estradiol levels steadily climb during the follicular phase, they exert negative feedback on the pituitary. However, when estradiol remains elevated above a critical threshold for roughly 36 to 48 hours, it uniquely switches to a <em>positive feedback mechanism</em>, triggering a massive surge of LH. This LH surge initiates ovulation and converts the ruptured follicle into the corpus luteum, which then secretes progesterone to structurally stabilize the endometrium for potential implantation.
+                    </p>
+
+                    <div class="axis-container">
+                        <div class="axis-node">Hypothalamus: Pulsatile GnRH</div>
+                        <div class="axis-arrow">↓ Stimulates (+)</div>
+                        <div class="axis-node">Anterior Pituitary: LH &amp; FSH</div>
+                        <div class="axis-arrow">↓ Stimulates (+)</div>
+                        <div class="axis-node">Ovaries: Follicular Maturation / Estradiol / Progesterone</div>
+                        <div class="axis-arrow" style="color: var(--danger-color);">↑ Negative Feedback (Switches to Positive for LH Surge)</div>
+                    </div>
+
+                    <h3>Clinical Presentation and Diagnostic Reasoning</h3>
+                    
+                    <h4>1. Diagnostic Reasoning in Amenorrhea</h4>
+                    <p>
+                        Amenorrhea is structurally divided into primary (absence of menarche by age 15) or secondary (absence of menses for 3 months in women with previously regular cycles, or 6 months in those with irregular cycles). Beyond excluding pregnancy—the absolute first rule of reproductive medicine—the evaluation should follow a step-by-step physiologic process designed to localize where the communication loop has failed.
+                    </p>
+
+                    <div class="clinical-reasoning-box">
+                        <div class="clinical-reasoning-title">Clinical Reasoning: The Progesterone Challenge Decoded</div>
+                        <p>
+                            <strong>Why We Do It:</strong> Administering medroxyprogesterone acetate for 10 days mimics the luteal phase. Withdrawal bleeding after stopping indicates that the patient has adequate endogenous estrogen to proliferate the endometrium, an intact hypothalamic-pituitary signal to stimulate that estrogen, and an open, unobstructed outflow tract. 
+                        </p>
+                        <p>
+                            A negative challenge (no bleeding) implies either an outflow tract obstruction (Asherman's syndrome or cervical stenosis) or profound, severe hypoestrogenism. To separate these two, we administer combined estrogen and progesterone. If bleeding occurs now, the outflow tract is structurally open, and the root problem is localized to either an ovarian failure or a severe hypothalamic/pituitary shutdown.
+                        </p>
+                    </div>
+
+                    <h4>2. Polycystic Ovary Syndrome (PCOS) &amp; Hirsutism</h4>
+                    <p>
+                        PCOS is a metabolic-endocrine syndrome defined clinically by the Rotterdam Criteria, requiring at least two of the following features: ovulatory dysfunction (oligo/amenorrhea), clinical or biochemical hyperandrogenism, and polycystic morphology on pelvic ultrasound.
+                    </p>
+                    <p>
+                        The core pathology of PCOS is a complex, circular feedback loop: hyperinsulinemia caused by systemic insulin resistance directly synergizes with elevated LH pulses to stimulate the ovarian theca cells, maximizing production of androgens (mainly androstenedione and testosterone). Concurrently, hyperinsulinemia suppresses the hepatic synthesis of Sex Hormone-Binding Globulin (SHBG), causing a steep increase in free, bioavailable fractions of testosterone. This excess androgen prevents follicular maturation, leading to multiple atretic cysts and anovulatory cycles.
+                    </p>
+
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Condition</th>
+                                    <th>LH / FSH Ratio</th>
+                                    <th>Androgen Profile</th>
+                                    <th>Clinical Hallmarks</th>
+                                    <th>Key Distinguishing Diagnostic Feature</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>PCOS</strong></td>
+                                    <td>Often Elevated (&gt;2:1)</td>
+                                    <td>Mildly elevated free testosterone</td>
+                                    <td>Hirsutism, acne, irregular menses, acanthosis nigricans</td>
+                                    <td>Rotterdam Criteria met; metabolic profile shows insulin resistance</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Late-Onset CAH</strong></td>
+                                    <td>Normal</td>
+                                    <td>Elevated 17-OH-progesterone</td>
+                                    <td>Hirsutism and irregular menses appearing post-puberty</td>
+                                    <td>Morning 17-hydroxyprogesterone level &gt;200 ng/dL</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Androgen-Secreting Tumor</strong></td>
+                                    <td>Suppressed</td>
+                                    <td>Massively elevated Total Testosterone or DHEAS</td>
+                                    <td>Rapidly progressive virilization (clitoromegaly, voice deepening)</td>
+                                    <td>Total Testosterone &gt;150–200 ng/dL or DHEAS &gt;700 µg/dL</td>
+                                </tr>
+                                <li><strong>Functional Hypothalamic Amenorrhea</strong></td>
+                                    <td>Low / Suppressed</td>
+                                    <td>Normal or Low</td>
+                                    <td>Amenorrhea linked to low BMI, intense exercise, or psychological stress</td>
+                                    <td>Low LH/FSH with deeply suppressed serum estradiol levels</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="pitfall-box">
+                        <div class="pitfall-title">Diagnostic Pitfall: Overlooking Androgen-Secreting Tumors</div>
+                        <p>
+                            PCOS-related hirsutism develops gradually over years, typically starting around puberty. If a clinician encounters a patient presenting with new, rapidly progressive facial hair, hair loss at the temples, and virilization (voice deepening, clitoromegaly) over a span of months, assuming PCOS is a dangerous mistake. This presentation points toward an androgen-secreting ovarian or adrenal neoplasm. Order immediate serum total testosterone and DHEAS levels; extreme elevations require urgent cross-sectional imaging to locate the tumor before it metastasizes.
+                        </p>
+                    </div>
+
+                    <h3>Management Framework and Endocrine Therapies</h3>
+                    
+                    <h4>1. Polycystic Ovary Syndrome</h4>
+                    <p>
+                        Treatment must be individualized based on whether the primary goal is symptom management or ovulation induction for fertility. The baseline intervention for all patients with PCOS and overweight/obesity remains lifestyle modification and structured weight loss. A modest 5–10% reduction in body weight reduces visceral adiposity, decreases insulin resistance, boosts SHBG levels, and frequently restores spontaneous ovulation without additional medications.
+                    </p>
+                    <p>
+                        For managing hirsutism and establishing regular cycles, combined oral contraceptives (COCs) are first-line. The estrogen component stimulates the liver to produce SHBG, lowering free testosterone levels, while the progestin suppresses pituitary LH release. Progestins with low androgenic activity (such as drospirenone) are preferred. If hirsutism remains suboptimally controlled after 6 months of COC use, an androgen receptor blocker like <strong>spironolactone</strong> can be added. 
+                    </p>
+                    <p>
+                        <em>Safety note:</em> Spironolactone is a known teratogen that can feminize a male fetus; it must never be used without reliable contraception. When fertility is the primary goal, the selective estrogen receptor modulator <strong>letrozole</strong> is preferred over clomiphene due to higher live-birth rates in patients with PCOS.
+                    </p>
+
+                    <h4>2. Menopause and Menopausal Hormone Therapy (MHT)</h4>
+                    <p>
+                        Menopause is clinically diagnosed after 12 consecutive months of amenorrhea resulting from the permanent depletion of ovarian follicles. This loss of follicular function leads to a profound drop in estradiol levels and a compensatory, marked rise in FSH (typically &gt;30 IU/L). The acute loss of estrogen provokes vasomotor instability (hot flashes, night sweats), sleep disturbances, accelerated bone resorption leading to osteoporosis, and urogenital atrophy.
+                    </p>
+
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Patient Profile</th>
+                                    <th>Preferred MHT Formulation</th>
+                                    <th>Physiologic &amp; Safety Rationale</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Intact Uterus, &lt;60 years old, within 10 years of menopause</strong></td>
+                                    <td>Combined Estrogen + Progesterone</td>
+                                    <td>Estrogen relieves vasomotor symptoms. Progesterone is mandatory to prevent estrogen-induced endometrial hyperplasia and carcinoma.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Prior Hysterectomy, &lt;60 years old</strong></td>
+                                    <td>Estrogen Monotherapy (Oral or Transdermal)</td>
+                                    <td>Progesterone is unnecessary as there is no uterine lining to protect, avoiding the slight increase in breast cancer risk linked to synthetic progestins.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Elevated Cardiovascular Risk, Hypertriglyceridemia, or Liver Disease</strong></td>
+                                    <td>Transdermal Estradiol Patch</td>
+                                    <td>Bypasses hepatic first-pass metabolism, preventing elevations in clotting factors and triglycerides, significantly minimizing thromboembolic risk.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Isolated Vulvovaginal Atrophy / Genitourinary Syndrome of Menopause</strong></td>
+                                    <td>Low-Dose Topical Vaginal Estrogen</td>
+                                    <td>Minimal systemic absorption; delivers effective localized therapy without requiring systemic progesterone lining protection.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="take-home-box">
+                        <div class="take-home-title">Take-Home Messages: Clinical Action Points</div>
+                        <ul class="take-home-list">
+                            <li><strong>Water is Controlled by Tonicity:</strong> Hyponatremia indicates a relative excess of body water rather than a deficiency of salt. Always evaluate volume state and urinary parameters prior to initiating treatment.</li>
+                            <li><strong>Avoid ODS at All Costs:</strong> Limit chronic hyponatremia correction to less than 8 mEq/L per 24 hours. Protect the brainstem by closely monitoring output and using D5W to slow corrections if necessary.</li>
+                            <li><strong>Rule Out Pregnancy First:</strong> Any clinical assessment of amenorrhea must begin with a quantitative or qualitative beta-hCG test, regardless of patient history.</li>
+                            <li><strong>PCOS is a Systemic Metabolic Disorder:</strong> Never view PCOS strictly as a cosmetic or reproductive problem; manage the underlying insulin resistance to prevent type 2 diabetes and long-term cardiovascular risks.</li>
+                            <li><strong>The Timing Hypothesis for MHT:</strong> Systemic hormone replacement is highly effective and safe when initiated within 10 years of menopause or before age 60, provided individual thromboembolic and breast cancer risks are low.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- References & Further Reading Section -->
+                <section class="section-card">
+                    <h2>References &amp; Further Reading</h2>
+                    <p>
+                        1. Verbalis, J. G., et al. (2013). Diagnosis, Evaluation, and Treatment of Hyponatremia: Expert Panel Recommendations. <em>The American Journal of Medicine</em>, 126(10), S1-S42.<br>
+                        2. Sterns, R. H. (2015). Disorders of Plasma Sodium — Causes, Consequences, and Correction. <em>New England Journal of Medicine</em>, 372(1), 55-65.<br>
+                        3. Goodman, N. F., et al. (2015). American Association of Clinical Endocrinologists, American College of Endocrinology, and Androgen Excess and PCOS Society Disease State Clinical Review: Guide to the Best Practices in the Evaluation and Treatment of Polycystic Ovary Syndrome. <em>Endocrine Practice</em>, 21(11), 1291-1300.<br>
+                        4. The特殊2022 Hormone Therapy Position Statement of The North American Menopause Society. <em>Menopause</em>, 29(7), 767-794.
+                    </p>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Universal Institutional Footer -->
+    <footer>
+        <div class="container">
+            <p><strong>Dr. Hamid Fazal's Clinical Endocrinology &amp; Metabolic Medicine Series</strong></p>
+            <p style="font-size: 0.8rem; margin-top: 5px;">A Single-File Peer Educational Resource for Residents, Fellows, and Clinical Practitioners. Updated 2026.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
+
